@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>roam SDK — embed the roam agent in your app</title>
-<meta name="description" content="@roam-agent/roam-sdk is the embeddable library form of roam: sessions, profiles, packages, MCP, auth, and diagram rendering — all as a library.">
+<title>Roam SDK — embed the Roam agent in your app</title>
+<meta name="description" content="@roam-agent/roam-sdk is the embeddable library form of Roam: sessions, profiles, packages, MCP, auth, and diagram rendering — all as a library.">
 <script src="assets/theme-init.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -12,7 +12,7 @@
 
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html"><span class="logo">r</span> roam</a>
+    <a class="brand" href="index.html"><span class="logo">R</span> Roam</a>
     <nav class="main-nav">
       <a href="cli.html">CLI</a>
       <a href="sdk.html" class="active">SDK</a>
@@ -28,7 +28,7 @@
 <main>
   <section class="page-hero">
     <div class="container">
-      <span class="kicker" style="display:inline-block;font-family:var(--mono);font-size:.85rem;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(245,158,11,.3);border-radius:999px;padding:4px 14px;">roam SDK · npm: @roam-agent/roam-sdk</span>
+      <span class="kicker">Roam SDK · npm: @roam-agent/roam-sdk</span>
       <h1>Embed the agent. <span class="accent">In-process.</span></h1>
       <p class="lede">@roam-agent/roam-sdk runs the full roam layer inside your host app — no CLI on PATH required. Bridge dialogs to your own UI, run Bash from the host, and manage profiles, packages, MCP servers, and auth programmatically.</p>
       <div class="code install-strip" style="margin:0;max-width:520px;">
@@ -42,7 +42,7 @@
     <div class="container two-col">
       <div>
         <h2>Your first session</h2>
-        <p style="color: var(--muted);"><code>createPlusAgentSession</code> extends the upstream pi SDK and binds the roam extensions for you — pass <code>ui</code> dialog handlers to bridge <code>ask_user</code> prompts, or omit it for a headless session.</p>
+        <p style="color: var(--muted);"><code>createPlusAgentSession</code> extends the upstream pi SDK and binds the Roam extensions for you — pass <code>ui</code> dialog handlers to bridge <code>ask_user</code> prompts, or omit it for a headless session.</p>
         <div class="note" style="margin-top: 18px;">Hosts without a pi CLI on PATH should pass <code>excludeTools: ["subagent"]</code> — the subagent tool launches a pi subprocess and could otherwise relaunch your host app.</div>
       </div>
       <div class="code">
@@ -68,12 +68,12 @@
     <div class="container">
       <div class="section-head">
         <h2>The full CLI surface, as a library</h2>
-        <p>Everything the roam CLI does, callable from your own code.</p>
+        <p>Everything the Roam CLI does, callable from your own code.</p>
       </div>
       <div class="grid grid-3">
-        <div class="card"><span class="icon">◈</span><h3>Profiles</h3><p><code>loadProfiles</code>, <code>addProfile</code>, <code>updateProfile</code>, <code>setDefaultProfile</code> and friends manage <code>~/.pi/profiles.json</code> — the exact contract the roam CLI dispatches.</p></div>
+        <div class="card"><span class="icon">◈</span><h3>Profiles</h3><p><code>loadProfiles</code>, <code>addProfile</code>, <code>updateProfile</code>, <code>setDefaultProfile</code> and friends manage <code>~/.pi/profiles.json</code> — the exact contract the Roam CLI dispatches.</p></div>
         <div class="card"><span class="icon">▦</span><h3>Packages</h3><p><code>listPackages</code>, <code>installPackage</code>, <code>removePackage</code>, <code>updatePackages</code> — the programmatic form of <code>pi install/remove/list/update</code>.</p></div>
-        <div class="card"><span class="icon">⌁</span><h3>MCP servers</h3><p>Add, remove, validate, and health-check MCP servers, and run OAuth sign-in with <code>loginMcpServer</code> — roam disables the TUI <code>/mcp</code>, so this is the entry point.</p></div>
+        <div class="card"><span class="icon">⌁</span><h3>MCP servers</h3><p>Add, remove, validate, and health-check MCP servers, and run OAuth sign-in with <code>loginMcpServer</code> — Roam disables the TUI <code>/mcp</code>, so this is the entry point.</p></div>
         <div class="card"><span class="icon">⛭</span><h3>Auth</h3><p><code>loginProvider</code> runs the OAuth / API-key login flow and persists credentials to the profile's <code>auth.json</code>, driven by your own <code>AuthInteraction</code> UI.</p></div>
         <div class="card"><span class="icon">⎈</span><h3>Session runtime</h3><p><code>createPlusAgentSessionRuntime</code> adds session replacement — <code>switchSession</code>, <code>newSession</code>, <code>fork</code> — plus host-owned <code>executeBash</code> with streaming output.</p></div>
         <div class="card"><span class="icon">◫</span><h3>Diagrams</h3><p><code>renderDiagramHtml(spec)</code> turns a node-edge DiagramSpec into a self-contained HTML/SVG document — no tool round-trip needed.</p></div>
@@ -105,7 +105,7 @@ runtime.<span class="f">abortBash</span>();</pre>
   <section class="section alt">
     <div class="container" style="text-align:center;">
       <h2>Building a host app?</h2>
-      <p style="color:var(--muted);max-width:560px;margin:12px auto 28px;">roam-desktop is built entirely on this SDK — see it in action, then start your own integration.</p>
+      <p style="color:var(--muted);max-width:560px;margin:12px auto 28px;">Roam Desktop is built entirely on this SDK — see it in action, then start your own integration.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://www.npmjs.com/package/@roam-agent/roam-sdk">View on npm</a>
         <a class="btn btn-ghost" href="desktop.html">See the Desktop app →</a>
@@ -116,7 +116,7 @@ runtime.<span class="f">abortBash</span>();</pre>
 
 <footer class="site-footer">
   <div class="container">
-    <span class="brand-line"><span class="logo">r</span> roam — built on the pi coding agent.</span>
+    <span class="brand-line"><span class="logo">R</span> Roam — built on the pi coding agent.</span>
   </div>
 </footer>
 
