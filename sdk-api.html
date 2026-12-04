@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roam SDK API Reference</title>
+<meta name="description" content="API reference for @roam-agent/roam-sdk: every export with its description, inputs, and outputs — sessions, runtime, host dialogs, permission modes, profiles, packages, MCP, auth, settings, tasks, and diagrams.">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html"><span class="logo">R</span> Roam</a>
+    <nav class="main-nav">
+      <a href="cli.html">CLI</a>
+      <a href="sdk.html" class="active">SDK</a>
+      <a href="desktop.html">Desktop</a>
+      <a href="https://www.npmjs.com/package/@roam-agent/roam-sdk" data-keep aria-label="npm" class="npm-link"><svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#CB3837"/><rect x="3" y="3" width="10" height="10" fill="#fff"/><path fill="#CB3837" d="M4.6 5.2h6.8v1.6h-1.6v4.6H8.2V6.8H6.2v4.6H4.6z"/></svg><span>npm</span></a>
+      <a href="https://github.com/roam-agent/roam" data-keep aria-label="GitHub" class="github-link"><svg viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light/dark theme"><svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <span class="kicker">Roam SDK · API Reference</span>
+      <h1>The <span class="accent">roam-sdk</span> API, in one place</h1>
+      <p class="lede">Every export of <code>@roam-agent/roam-sdk</code> with its description, inputs, and outputs: sessions and the session runtime, host dialogs, permission modes, the profile hub, packages, MCP, provider login, settings, tasks, and diagrams — plus the full upstream <code>pi-coding-agent</code> surface.</p>
+      <div class="code">
+        <div class="code-bar"><span>terminal</span><button class="copy-btn" data-copy>Copy</button></div>
+        <pre>npm install @roam-agent/roam-sdk   <span class="c"># Node &gt;= 22.19 · ESM · import from the "api" entry</span></pre>
+      </div>
+      <div class="toc">
+        <a href="#sessions"><span class="n">1</span>Sessions</a>
+        <a href="#runtime"><span class="n">2</span>Runtime &amp; Bash</a>
+        <a href="#ui"><span class="n">3</span>Host dialogs</a>
+        <a href="#permissions"><span class="n">4</span>Permissions</a>
+        <a href="#profiles"><span class="n">5</span>Profiles</a>
+        <a href="#packages"><span class="n">6</span>Packages</a>
+        <a href="#mcp"><span class="n">7</span>MCP</a>
+        <a href="#auth"><span class="n">8</span>Auth</a>
+        <a href="#settings"><span class="n">9</span>Settings</a>
+        <a href="#tasks"><span class="n">10</span>Tasks</a>
+        <a href="#diagrams"><span class="n">11</span>Diagrams</a>
+        <a href="#overlay"><span class="n">12</span>Session overlay</a>
+        <a href="#upstream"><span class="n">13</span>Upstream surface</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 Sessions -->
+  <section class="section" id="sessions">
+    <div class="container">
+      <div class="section-head">
+        <h2>1 · Sessions</h2>
+        <p>Start a full Roam-layer session in one call — profiles, packages, MCP, and subagents wired automatically.</p>
+      </div>
+
+      <div class="api">
+        <h3>createPlusAgentSession(options?)</h3>
+        <code class="sig"><span class="k">async</span> <span class="f">createPlusAgentSession</span>(options?: <span class="t">CreatePlusAgentSessionOptions</span>): <span class="t">Promise</span>&lt;<span class="t">CreateAgentSessionResult</span>&gt;</code>
+        <p class="desc">Creates an <code>AgentSession</code> with the Roam layers pre-installed: settings source, subagents (<code>sessions_spawn</code>), profiles wiring, and the full Roam extension set.</p>
+        <div class="io-label">Inputs</div>
+        <table class="io">
+          <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">options</td><td class="ty">CreatePlusAgentSessionOptions</td><td>Optional. All upstream <code>CreateAgentSessionOptions</code> (<code>cwd</code>, <code>agentDir</code>, <code>model</code>, <code>thinkingLevel</code>, <code>scopedModels</code>, <code>tools</code>, <code>customTools</code>, <code>sessionManager</code>…), plus the fields below.</td></tr>
+        </table>
+        <table class="io">
+          <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">settingsSource</td><td class="ty">SettingsSource</td><td>Where agent settings come from; defaults to the profile hub settings source.</td></tr>
+          <tr><td class="p">extensions</td><td class="ty">InlineExtension[]</td><td>Host-authored extensions added <em>after</em> the Roam set.</td></tr>
+          <tr><td class="p">plusBaseTools</td><td class="ty">string[]</td><td>Override the base tool names the Roam tool set is composed from.</td></tr>
+          <tr><td class="p">autoSkipStartupTemplates</td><td class="ty">boolean</td><td>Skip the startup-template prompt; default <span class="b">false</span>.</td></tr>
+          <tr><td class="p">ui</td><td class="ty">PlusUIDialogHandlers</td><td>Host dialogs used by plan approval and other flows (§3).</td></tr>
+          <tr><td class="p">autoApprovePlan</td><td class="ty">boolean</td><td>Auto-approve plan proposals without asking; default <span class="b">false</span>.</td></tr>
+          <tr><td class="p">permissionMode</td><td class="ty">PermissionMode</td><td>Initial mode (§4); defaults to the persisted <code>general.permissionMode</code> setting.</td></tr>
+        </table>
+        <div class="ret"><b>Returns</b> <span class="ty">Promise&lt;CreateAgentSessionResult&gt;</span> — <code>{ session, result, diagnostics }</code>: the live <code>AgentSession</code>, the upstream result it was built from, and any diagnostics emitted while composing the Roam layers.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Runtime & Bash -->
+  <section class="section alt" id="runtime">
+    <div class="container">
+      <div class="section-head">
+        <h2>2 · Session runtime &amp; Bash</h2>
+        <p>The engine that owns the model, the tools, and the event stream — plus Roam's in-process shell helpers.</p>
+      </div>
+
+      <div class="api">
+        <h3>createPlusAgentSessionRuntime(options?)</h3>
+        <code class="sig"><span class="k">async</span> <span class="f">createPlusAgentSessionRuntime</span>(options?: <span class="t">CreatePlusAgentSessionRuntimeOptions</span>): <span class="t">Promise</span>&lt;<span class="t">PlusAgentSessionRuntime</span>&gt;</code>
+        <p class="desc">Creates the multi-session <em>runtime</em> — the layer a GUI builds on. It manages session lifecycle (new / fork / resume / switch), rebinds resources when the profile or working directory changes, and raises a <code>sessionStateChanged</code> event whenever the active session swaps.</p>
+        <div class="io-label">Inputs</div>
+        <table class="io">
+          <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">…upstream</td><td class="ty">CreateAgentSessionRuntime</td><td>All upstream runtime options (<code>cwd</code>, <code>agentDir</code>, <code>modelRegistry</code>, <code>settingsManager</code>, <code>authStorage</code>, <code>sessionManager</code>, <code>model</code>, <code>tools</code>, <code>customTools</code>, <code>noTools</code>, <code>thinkingLevel</code>, <code>scopedModels</code>…).</td></tr>
+          <tr><td class="p">sessionStartEvent</td><td class="ty">SessionStartEvent</td><td>Custom start event; defaults to <code>{ type: "start" }</code>.</td></tr>
+          <tr><td class="p">eventBus</td><td class="ty">PiEventBusLike</td><td>Optional shared event bus for cross-session events.</td></tr>
+          <tr><td class="p">resourceLoaderOptions</td><td class="ty">object</td><td><code>additionalExtensionPaths</code>, <code>extensionFactories</code> (via <code>createPlusSdkExtensionFactories</code>), <code>noExtensions</code>, <code>noSkills</code>, <code>noThemes</code>, <code>exportHost</code>.</td></tr>
+          <tr><td class="p">projectTrusted</td><td class="ty">boolean</td><td>Trust project-local resources even without a directory approval record. Never defaults to trusted.</td></tr>
+          <tr><td class="p">onRebind</td><td class="ty">(rebind) =&gt; void</td><td>Called after resources are (re)bound for a session and after initial creation — fire-and-forget; errors are swallowed.</td></tr>
+        </table>
+        <div class="ret"><b>Returns</b> <span class="ty">Promise&lt;PlusAgentSessionRuntime&gt;</span> — an <code>AgentSessionRuntime</code> (session access, <code>newSession()</code>, <code>fork()</code>, <code>switchSession()</code>, <code>eventBus</code>…) extended with <code>executeBash()</code> and <code>abortBash()</code> below.</div>
+      </div>
+
+      <div class="api">
+        <h3>runtime.executeBash(command, onChunk?, options?)</h3>
+        <code class="sig"><span class="f">executeBash</span>(command: <span class="t">string</span>, onChunk?: (text: <span class="t">string</span>) =&gt; <span class="t">void</span>, options?: <span class="t">ExecuteBashOptions</span>): <span class="t">Promise</span>&lt;<span class="t">BashResult</span>&gt;</code>
+        <p class="desc">Runs a shell command out-of-process from the agent loop — the same execution path a tool uses, exposed to host code.</p>
+        <div class="io-label">Inputs</div>
+        <table class="io">
+          <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">command</td><td class="ty">string</td><td>The shell command line to run.</td></tr>
+          <tr><td class="p">onChunk</td><td class="ty">(text) =&gt; void</td><td>Optional streaming callback, invoked with each output chunk.</td></tr>
+          <tr><td class="p">options.id</td><td class="ty">string</td><td>Optional id used for tracking and aborting the run.</td></tr>
+          <tr><td class="p">options.excludeFromContext</td><td class="ty">boolean</td><td>When <span class="b">true</span>, the output is never added to agent context.</td></tr>
+          <tr><td class="p">options.operations</td><td class="ty">BashOperations</td><td>Override the execution backend entirely (e.g. run in a sandbox or on a remote host).</td></tr>
+        </table>
+        <div class="ret"><b>Returns</b> <span class="ty">Promise&lt;BashResult&gt;</span> — <code>{ output: string; exitCode: number | null; cancelled: boolean; truncated: boolean; outputPath?: string }</code>: accumulated output, exit status, cancel/truncate flags, and the temp file path when the output was too large to inline.</div>
+      </div>
+
+      <div class="api">
+        <h3>runtime.abortBash()</h3>
+        <code class="sig"><span class="f">abortBash</span>(): <span class="t">void</span></code>
+        <p class="desc">Cancels the in-flight <code>executeBash</code> run — its result resolves with <code>cancelled: true</code>.</p>
+        <div class="ret"><b>Returns</b> <span class="ty">void</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Host dialogs -->
+  <section class="section" id="ui">
+    <div class="container">
+      <div class="section-head">
+        <h2>3 · Host dialogs</h2>
+        <p>Implement one interface and the SDK's flows — plan approval, login, confirmations — render in your host.</p>
+      </div>
+
+      <div class="api">
+        <h3>createPlusUIContext(handlers?)</h3>
+        <code class="sig"><span class="f">createPlusUIContext</span>(handlers?: <span class="t">PlusUIDialogHandlers</span>): <span class="t">ExtensionUIContext</span></code>
+        <p class="desc">Builds the UI context passed into extension and permission-gate flows. Only <code>selectFromList</code> and <code>confirmChange</code> are required — everything else falls back to safe no-ops, so a minimal headless host can implement just those two.</p>
+        <div class="io-label">Inputs — PlusUIDialogHandlers</div>
+        <table class="io">
+          <tr><th>Member</th><th>Signature</th><th>Description</th></tr>
+          <tr><td class="p">showMessage</td><td class="ty">(message, type) =&gt; void</td><td>Show a message to the user. Required.</td></tr>
+          <tr><td class="p">showWarning</td><td class="ty">(message) =&gt; void</td><td>Warning variant; falls back to <code>showMessage</code>.</td></tr>
+          <tr><td class="p">selectFromList</td><td class="ty">(title, options[]) =&gt; Promise&lt;string | undefined&gt;</td><td>Let the user pick from a list; resolves to the choice or <span class="b">undefined</span>. Required.</td></tr>
+          <tr><td class="p">confirmChange</td><td class="ty">(message, details?) =&gt; Promise&lt;boolean&gt;</td><td>Confirm a change before it is applied. Required.</td></tr>
+          <tr><td class="p">input</td><td class="ty">(title, placeholder?) =&gt; Promise&lt;string | undefined&gt;</td><td>Prompt for free-form text.</td></tr>
+          <tr><td class="p">notify</td><td class="ty">(message, level?) =&gt; void</td><td>Fire-and-forget notification.</td></tr>
+          <tr><td class="p">setStatus · setWorkingMessage · setWorkingVisible</td><td class="ty">… =&gt; void</td><td>Host chrome: status line and working indicator.</td></tr>
+          <tr><td class="p">setCwdNotice · setSpinnerLabel · setHiddenThinkingNotice</td><td class="ty">… =&gt; void</td><td>Headless TUI affordances mirrored for non-TUI hosts.</td></tr>
+          <tr><td class="p">onEngineRestart</td><td class="ty">(callback) =&gt; void</td><td>Hook called when the engine restarts.</td></tr>
+          <tr><td class="p">setFooter · setHeader · refreshTerminal</td><td class="ty">… =&gt; void</td><td>Terminal chrome passthroughs.</td></tr>
+          <tr><td class="p">markdownToThemeLines</td><td class="ty">(markdown) =&gt; string[]</td><td>Render markdown to theme-styled lines; falls back to the raw text.</td></tr>
+          <tr><td class="p">showPlanReview</td><td class="ty">(markdown, toolCalls, opts) =&gt; Promise&lt;PlanReviewDialogChoice&gt;</td><td>Plan-review dialog (§4). Falls back to plain <code>selectFromList</code> + <code>confirmChange</code> when absent.</td></tr>
+          <tr><td class="p">showLoginFlow</td><td class="ty">(providerName) =&gt; Promise&lt;void&gt;</td><td>Runs a provider login; falls back to <code>showMessage</code> with CLI instructions.</td></tr>
+        </table>
+        <div class="ret"><b>Returns</b> <span class="ty">ExtensionUIContext</span> — the context object extension flows receive as their <code>ui</code>.</div>
+      </div>
+
+      <div class="api">
+        <h3>subscribeToRecapFailures(listener)</h3>
+        <code class="sig"><span class="f">subscribeToRecapFailures</span>(listener: (failure: <span class="t">RecapFailure</span>) =&gt; <span class="t">void</span>): () =&gt; <span class="t">void</span></code>
+        <p class="desc">Registers a listener for recaps that fail after their attempt budget — so the GUI can say "no recap this time" instead of staying silent.</p>
+        <div class="io-label">Inputs</div>
+        <table class="io">
+          <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">listener</td><td class="ty">(failure) =&gt; void</td><td>Called with <code>{ sessionId, reason, detail?, attempts }</code>, where <code>reason</code> is <code>"no-response"</code>, <code>"no-text-response"</code>, <code>"provider-error"</code>, or <code>"exception"</code>.</td></tr>
+        </table>
+        <div class="ret"><b>Returns</b> <span class="ty">() =&gt; void</span> — an unsubscribe function.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Permission modes -->
+  <section class="section alt" id="permissions">
+    <div class="container">
+      <div class="section-head">
+        <h2>4 · Permission modes</h2>
+        <p>The plan/permission gate: mode state, the auto-mode classifier, and plan review.</p>
+      </div>
+      <div class="api">
+        <h3>Types &amp; constants</h3>
+        <code class="sig"><span class="k">type</span> <span class="t">PermissionMode</span> = <span class="s">"bypass"</span> | <span class="s">"acceptEdits"</span> | <span class="s">"auto"</span> | <span class="s">"plan"</span></code>
+        <table class="io">
+          <tr><th>Export</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">PERMISSION_MODES</td><td class="ty">readonly PermissionMode[]</td><td>Every valid mode.</td></tr>
+          <tr><td class="p">PERMISSION_MODE_LABELS</td><td class="ty">Record&lt;PermissionMode, string&gt;</td><td>Display labels for each mode.</td></tr>
+          <tr><td class="p">PermissionModeState</td><td class="ty">interface</td><td>Current mode, original mode (before plan entry), <code>planModeRequested</code> flag, and per-session denial trackers.</td></tr>
+          <tr><td class="p">ClassifierAction</td><td class="ty">interface</td><td>A candidate tool action flattened for classification: name, params, cwd, whether it mutates the filesystem, and sandbox bounds.</td></tr>
+          <tr><td class="p">ClassifierDecision</td><td class="ty">interface</td><td>Verdict: <code>outcome</code> (<code>allow</code> / <code>soft_deny</code> / <code>hard_block</code> / <code>needs_confirmation</code>), reasoning, category, citations, and sanitized error text.</td></tr>
+          <tr><td class="p">PlanReviewDialogChoice</td><td class="ty">type</td><td><code>"block" | "acceptEdits" | "bypass" | "cancel" | "feedback"</code> — the actions offered during plan review.</td></tr>
+          <tr><td class="p">DEFAULT_AUTO_DENIALS · DEFAULT_HARD_DENIALS · MAX_CLASSIFIER_TOOL_RESULT_CHARS</td><td class="ty">const</td><td>Denial budgets and the classifier transcript cap (30,000 chars).</td></tr>
+        </table>
+      </div>
+      <div class="api">
+        <h3>Functions</h3>
+        <table class="fns">
+          <tr><th>Call</th><th>Description · Inputs · Returns</th></tr>
+          <tr><td class="fn"><b>parsePermissionMode</b>(value)</td><td>Map user input to a mode, accepting legacy aliases. Input <span class="ty">string</span> → <span class="ty">PermissionMode | undefined</span></td></tr>
+          <tr><td class="fn"><b>createPermissionsExtension</b>(factory, logger?, deps?)</td><td>Build the extension that enforces the gate. Inputs: the plus event factory, optional logger, and <span class="ty">PermissionGateDeps</span> (<code>classify</code>, <code>isAvailable</code>, <code>onModeChange</code>, <code>modeState</code>, <code>getConfig</code>, <code>getApiKey</code>, <code>resolveModel</code>) → <span class="ty">InlineExtension[]</span></td></tr>
+          <tr><td class="fn"><b>gatePermissionToolCall</b>(toolName, input, args, mode, gate)</td><td>Apply the gate to one tool call (used by hosts without extension hooks). Inputs: <span class="ty">string</span>, <span class="ty">object</span>, <span class="ty">object</span>, <span class="ty">PermissionMode</span>, <span class="ty">PermissionGate</span> → <span class="ty">Promise&lt;GateResult&gt;</span>: <code>{ blocked: false }</code> or <code>{ blocked: true, reason, toolCallId? }</code></td></tr>
+          <tr><td class="fn"><b>classifyAction</b>(action, transcript, config, interaction, deps)</td><td>Ask the auxiliary model to decide one action in auto mode. Inputs: <span class="ty">ClassifierAction</span>, transcript <span class="ty">string</span>, <span class="ty">ClassifierConfig</span>, interaction callbacks, model/auth <span class="ty">deps</span> → <span class="ty">Promise&lt;ClassifierDecision&gt;</span></td></tr>
+          <tr><td class="fn"><b>createModelClassifier</b>(deps)</td><td>Build the classifier callback from model/auth deps → <span class="ty">Classifier | undefined</span> (<span class="b">undefined</span> when no auxiliary model is configured)</td></tr>
+          <tr><td class="fn"><b>buildClassifierSystemPrompt</b>(rules?) · <b>buildTranscript</b>(context) · <b>parseClassifierResponse</b>(text)</td><td>Pieces of the classifier round-trip: prompt from the rules file, agent context rendered to a ≤30k-char transcript, and JSON verdict parsing. → <span class="ty">string</span> / <span class="ty">string</span> / <span class="ty">ClassifierDecision</span></td></tr>
+          <tr><td class="fn"><b>readAutoModeRules</b>() · <b>formatAutoModeRules</b>(rules)</td><td>Read / format the auto-mode allow-deny rules file. → <span class="ty">AutoModeRules</span> / <span class="ty">string</span></td></tr>
+          <tr><td class="fn"><b>setActivePermissionState</b>(state) · <b>getActivePermissionState</b>()</td><td>Register / read the live mode state for non-TUI hosts. → <span class="ty">void</span> / <span class="ty">PermissionModeState | undefined</span></td></tr>
+          <tr><td class="fn"><b>notifyActivePermissionModeChange</b>(mode)</td><td>Announce a mode switch to the active host listeners. Input <span class="ty">PermissionMode</span> → <span class="ty">void</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Profiles -->
+  <section class="section" id="profiles">
+    <div class="container">
+      <div class="section-head">
+        <h2>5 · Profiles</h2>
+        <p>The profile hub: named collections of models, credentials, and settings in <code>~/.pi/profiles.json</code>.</p>
+      </div>
+      <div class="api">
+        <h3>Types &amp; constants</h3>
+        <code class="sig"><span class="k">interface</span> <span class="t">Profile</span> { provider?; model?; models?; thinking?; token?; url?; settings? }</code>
+        <table class="io">
+          <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">provider · model</td><td class="ty">string?</td><td>Default provider / model id for the profile.</td></tr>
+          <tr><td class="p">models</td><td class="ty">(string | CustomModel)[]?</td><td>Model allow-list; a bare <code>"provider/id"</code> string is a legacy entry.</td></tr>
+          <tr><td class="p">thinking</td><td class="ty">ThinkingLevel?</td><td>Default reasoning level.</td></tr>
+          <tr><td class="p">token · url</td><td class="ty">string?</td><td>Provider API key and base-URL override.</td></tr>
+          <tr><td class="p">settings</td><td class="ty">AgentSettingsData?</td><td>Compaction, retry, tree-shots, and skills settings (<code>compaction.enabled</code>, <code>retry.enabled</code>, <code>treeShots.mode</code>…).</td></tr>
+        </table>
+        <code class="sig" style="margin-top:12px"><span class="k">interface</span> <span class="t">ProfilesData</span> { profiles: <span class="t">Record</span>&lt;<span class="t">string</span>, <span class="t">Profile</span>&gt;; default?: <span class="t">string</span>; directories?: <span class="t">Record</span>&lt;<span class="t">string</span>, <span class="t">string</span>&gt; }</code>
+        <table class="io">
+          <tr><th>Constant</th><th>Value</th><th>Description</th></tr>
+          <tr><td class="p">PROFILE_MODEL_LIMIT</td><td class="ty">10</td><td>Max models per profile.</td></tr>
+          <tr><td class="p">THINKING_LEVELS</td><td class="ty">readonly ["off","minimal","low","medium","high"]</td><td>Valid reasoning levels.</td></tr>
+          <tr><td class="p">AGENT_DIR · DEFAULT_AGENT_DIR</td><td class="ty">string</td><td>Live view of <code>PI_CODING_AGENT_DIR</code> and its <code>~/.pi/agent</code> fallback.</td></tr>
+        </table>
+      </div>
+      <div class="api">
+        <h3>Registry functions</h3>
+        <table class="fns">
+          <tr><th>Call</th><th>Inputs</th><th>Outputs</th></tr>
+          <tr><td class="fn"><b>loadProfiles</b>()</td><td>none</td><td class="out">ProfilesData — the whole registry, parsed fresh from disk</td></tr>
+          <tr><td class="fn"><b>findProfile</b>(name)</td><td><span class="ty">string</span></td><td class="out">Profile | undefined</td></tr>
+          <tr><td class="fn"><b>getDefaultProfileName</b>()</td><td>none</td><td class="out">string | undefined</td></tr>
+          <tr><td class="fn"><b>setDefaultProfile</b>(name)</td><td><span class="ty">string</span></td><td class="out">void — throws if the profile is unknown</td></tr>
+          <tr><td class="fn"><b>clearDefaultProfile</b>()</td><td>none</td><td class="out">void</td></tr>
+          <tr><td class="fn"><b>addProfile</b>(name, profile)</td><td><span class="ty">string</span>, <span class="ty">Profile</span></td><td class="out">void — throws if the name exists</td></tr>
+          <tr><td class="fn"><b>updateProfile</b>(name, profile)</td><td><span class="ty">string</span>, <span class="ty">Profile</span></td><td class="out">void — throws if unknown</td></tr>
+          <tr><td class="fn"><b>removeProfile</b>(name)</td><td><span class="ty">string</span></td><td class="out">void</td></tr>
+          <tr><td class="fn"><b>renameProfile</b>(oldName, newName)</td><td><span class="ty">string</span> × 2</td><td class="out">void — updates registry, directory, and bindings; throws if the target exists</td></tr>
+          <tr><td class="fn"><b>addProfileModel</b>(name, model) · <b>removeProfileModel</b>(name, model)</td><td><span class="ty">string</span>, <span class="ty">ModelEntry</span></td><td class="out">string — <code>"ok"</code> or the rejection reason (limit, duplicate)</td></tr>
+          <tr><td class="fn"><b>setProfileDefaultModel</b>(name, model)</td><td><span class="ty">string</span>, <span class="ty">ModelEntry</span></td><td class="out">string — the profile's model list after the change</td></tr>
+          <tr><td class="fn"><b>profileDirFor</b>(name)</td><td><span class="ty">string</span></td><td class="out">string — the profile's agent dir, created if missing</td></tr>
+          <tr><td class="fn"><b>getDirectoryProfile</b>(cwd) · <b>recordDirectoryProfile</b>(cwd, name)</td><td><span class="ty">string</span>(, <span class="ty">string</span>)</td><td class="out">string | undefined / void — per-directory profile binding</td></tr>
+          <tr><td class="fn"><b>resolveProfileForDirectory</b>(cwd)</td><td><span class="ty">string</span></td><td class="out">string | undefined — walks parent directories; throws if a bound profile is missing</td></tr>
+          <tr><td class="fn"><b>profileNameForAgentDir</b>(agentDir)</td><td><span class="ty">string</span></td><td class="out">string | undefined — reverse lookup for the profile picker</td></tr>
+        </table>
+      </div>
+      <div class="api">
+        <h3>On-disk helpers</h3>
+        <table class="fns">
+          <tr><th>Call</th><th>Inputs</th><th>Outputs</th></tr>
+          <tr><td class="fn"><b>materializeProfile</b>(name, profile)</td><td><span class="ty">string</span>, <span class="ty">Profile</span></td><td class="out">string — the profile dir; writes config, links shared models/extensions/themes, installs packages</td></tr>
+          <tr><td class="fn"><b>refreshSharedLinks</b>(profileDir)</td><td><span class="ty">string</span></td><td class="out">void — re-links profile paths to the shared agent dir</td></tr>
+          <tr><td class="fn"><b>removeProfileDir</b>(name)</td><td><span class="ty">string</span></td><td class="out">void — deletes the profile's agent directory</td></tr>
+          <tr><td class="fn"><b>syncProfilePackagesToSource</b>(profileDir)</td><td><span class="ty">string</span></td><td class="out">boolean — true if changes were made; keeps installed package specs in sync</td></tr>
+          <tr><td class="fn"><b>modelId</b>(entry)</td><td><span class="ty">ModelEntry</span></td><td class="out">string — <code>"provider/id"</code> for either entry shape</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Packages -->
+  <section class="section alt" id="packages">
+    <div class="container">
+      <div class="section-head">
+        <h2>6 · Packages</h2>
+        <p>Manage the extensions, skills, and themes your agent is built from.</p>
+      </div>
+      <div class="api">
+        <h3>Functions</h3>
+        <table class="fns">
+          <tr><th>Call</th><th>Inputs</th><th>Outputs</th></tr>
+          <tr><td class="fn"><b>listPackages</b>(options?)</td><td><span class="ty">PlusPackageMaintenanceOptions</span> — <code>{ agentDir?, cwd?, checkUpdates? }</code>; defaults to <code>$PI_CODING_AGENT_DIR</code> and <code>process.cwd()</code></td><td class="out">ConfiguredPackage[] — <code>{ type, spec, resolvedPath, error?, update?, updateStatus? }</code></td></tr>
+          <tr><td class="fn"><b>installPackage</b>(source, options?)</td><td><span class="ty">string</span> source (npm spec, git URL, or local path), <span class="ty">PlusPackageInstallOptions</span> — adds <code>configPath?</code> (default <code>~/.pi/agent/settings.json</code>) and <code>ref?</code> (git branch/tag)</td><td class="out">Promise&lt;void&gt; — rejects on failure</td></tr>
+          <tr><td class="fn"><b>removePackage</b>(source, options?)</td><td><span class="ty">string</span>, <span class="ty">PlusPackageMaintenanceOptions</span></td><td class="out">Promise&lt;boolean&gt; — true if it was configured</td></tr>
+          <tr><td class="fn"><b>updatePackages</b>(source?, options?)</td><td>optional <span class="ty">string</span> (all packages if omitted), <span class="ty">PlusPackageMaintenanceOptions</span></td><td class="out">Promise&lt;void&gt; — rejects on hard failure</td></tr>
+          <tr><td class="fn"><b>clearExtensionCache</b>()</td><td>none</td><td class="out">void — the next session reloads extensions</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 MCP -->
+  <section class="section" id="mcp">
+    <div class="container">
+      <div class="section-head">
+        <h2>7 · MCP</h2>
+        <p>The Model Context Protocol surface: config CRUD, connectivity checks, and OAuth login.</p>
+      </div>
+      <div class="api">
+        <h3>Types</h3>
+        <code class="sig"><span class="k">type</span> <span class="t">McpServerConfig</span> = <span class="t">McpStdioServerEntry</span> | <span class="t">McpHttpServerEntry</span></code>
+        <table class="io">
+          <tr><th>Shape</th><th>Key fields</th><th>Description</th></tr>
+          <tr><td class="p">stdio</td><td class="ty">command, args?, cwd?, env?</td><td>Launches a local MCP server process; <code>command</code> is required.</td></tr>
+          <tr><td class="p">http</td><td class="ty">url, headers?, oauth?</td><td>Connects to a remote MCP server over HTTP/SSE.</td></tr>
+          <tr><td class="p">both</td><td class="ty">type?, enabled?, exposure?, toolExposure?</td><td>Optional type discriminator, on/off switch, and per-server / per-tool visibility.</td></tr>
+        </table>
+        <table class="io">
+          <tr><th>Export</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">McpExposure</td><td class="ty">"codemode" | "deferred" | "direct" | "hidden"</td><td>Where a server's tools are published.</td></tr>
+          <tr><td class="p">McpServerConfigPatch</td><td class="ty">Partial + name?</td><td>Partial update; <code>name</code> renames the entry.</td></tr>
+          <tr><td class="p">MCP_TOOLS_SLASH_COMMAND</td><td class="ty">"/mcp"</td><td>The in-session command that lists connected servers.</td></tr>
+          <tr><td class="p">LoadedMcpConfig</td><td class="ty">{ servers, errors[] }</td><td>Result of reading every config source.</td></tr>
+          <tr><td class="p">PlusMcpCheckResult</td><td class="ty">{ servers: McpServerStatus[], errors[], codeModeToolCount }</td><td><code>McpServerStatus</code>: <code>{ name, transport, connected, toolCount, error?, authRequired?, expiresAt? }</code>.</td></tr>
+        </table>
+      </div>
+      <div class="api">
+        <h3>Functions</h3>
+        <table class="fns">
+          <tr><th>Call</th><th>Inputs</th><th>Outputs</th></tr>
+          <tr><td class="fn"><b>getMcpConfigPaths</b>(options?)</td><td><span class="ty">PlusMcpOptions</span> — <code>{ cwd?, agentDir?, user?, project?, includeUser?, includeProject? }</code></td><td class="out">{ global: string, project: string } config paths</td></tr>
+          <tr><td class="fn"><b>listMcpServers</b>(options?)</td><td><span class="ty">PlusMcpOptions</span></td><td class="out">LoadedMcpConfig — servers merged across sources (project wins) + per-file errors</td></tr>
+          <tr><td class="fn"><b>validateMcpServer</b>(name, raw)</td><td><span class="ty">string</span>, <span class="ty">unknown</span></td><td class="out">McpServerConfig | string — the config, or an error message; type errors are never auto-corrected</td></tr>
+          <tr><td class="fn"><b>addMcpServer</b>(name, config, options?)</td><td><span class="ty">string</span>, <span class="ty">McpServerConfig</span>, <span class="ty">PlusMcpEditOptions</span> (<code>project?</code> picks the file)</td><td class="out">{ replaced: boolean, path: string }</td></tr>
+          <tr><td class="fn"><b>removeMcpServer</b>(name, options?)</td><td><span class="ty">string</span>, <span class="ty">PlusMcpEditOptions</span></td><td class="out">{ removed: boolean, path: string }</td></tr>
+          <tr><td class="fn"><b>updateMcpServer</b>(name, patch, options?)</td><td><span class="ty">string</span>, <span class="ty">McpServerConfigPatch</span>, <span class="ty">PlusMcpEditOptions</span></td><td class="out">{ path: string } — renames apply before the patch; throws if the result is invalid</td></tr>
+          <tr><td class="fn"><b>checkMcpServers</b>(options?)</td><td><span class="ty">PlusMcpOptions</span></td><td class="out">Promise&lt;PlusMcpCheckResult&gt; — connects to every server and counts exposed tools</td></tr>
+          <tr><td class="fn"><b>loginMcpServer</b>(name, options)</td><td><span class="ty">string</span>, <span class="ty">PlusMcpLoginOptions</span> — <code>{ prompt, openUrl, redirectPort?, redirectUri?, timeoutMs? (120 s), signal?, agentDir?, cwd? }</code>; <code>prompt</code> and <code>openUrl</code> are required</td><td class="out">Promise&lt;string[]&gt; — the granted OAuth scopes</td></tr>
+          <tr><td class="fn"><b>logoutMcpServer</b>(name, options?)</td><td><span class="ty">string</span>, <span class="ty">PlusMcpOptions</span></td><td class="out">boolean — true if a credential was removed</td></tr>
+          <tr><td class="fn"><b>listMcpCredentials</b>(options?)</td><td><span class="ty">PlusMcpOptions</span></td><td class="out">McpCredentialInfo[] — <code>{ serverName, type: "oauth" | "dynamic-token", expiresAt? }</code></td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 Auth -->
+  <section class="section alt" id="auth">
+    <div class="container">
+      <div class="section-head">
+        <h2>8 · Auth &amp; login</h2>
+        <p>Programmatic provider login — one flow for both API keys and OAuth.</p>
+      </div>
+      <div class="api">
+        <h3>Types</h3>
+        <code class="sig"><span class="k">type</span> <span class="t">Credential</span> = <span class="t">ApiKeyCredential</span> | <span class="t">OAuthCredential</span></code>
+        <table class="io">
+          <tr><th>Interface</th><th>Fields</th><th>Description</th></tr>
+          <tr><td class="p">ApiKeyCredential</td><td class="ty">type: "api_key", key, baseUrl?, headers?</td><td>A static API key plus optional endpoint overrides.</td></tr>
+          <tr><td class="p">OAuthCredential</td><td class="ty">type: "oauth", refresh, access, expires, accountId?, email?, scope?, interval?</td><td>An OAuth token bundle, including refresh timing.</td></tr>
+          <tr><td class="p">AuthInteraction</td><td class="ty">confirm · select · input · notify · openUrl</td><td>The host callbacks a login needs: confirmations <code>(question, details) =&gt; Promise&lt;boolean&gt;</code>, a choice picker, a secret text prompt (empty string cancels), a notice sink, and a browser opener.</td></tr>
+        </table>
+      </div>
+      <div class="api">
+        <h3>loginProvider(provider, opts?)</h3>
+        <code class="sig"><span class="f">loginProvider</span>(provider: <span class="t">ProviderName</span>, opts?: <span class="t">LoginProviderOptions</span>): <span class="t">Promise</span>&lt;<span class="t">Credential</span>&gt;</code>
+        <p class="desc">Runs the full login flow for a provider and persists the resulting credential. Throws on unknown providers, unavailable methods, or declined prompts.</p>
+        <div class="io-label">Inputs</div>
+        <table class="io">
+          <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">provider</td><td class="ty">ProviderName</td><td>Any built-in provider id.</td></tr>
+          <tr><td class="p">opts.agentDir</td><td class="ty">string?</td><td>Where credentials are stored; defaults to <code>~/.pi/agent</code>.</td></tr>
+          <tr><td class="p">opts.method</td><td class="ty">string?</td><td>Specific auth method id; otherwise the interactive choice list.</td></tr>
+          <tr><td class="p">opts.interaction</td><td class="ty">AuthInteraction?</td><td>Required for interactive flows — the terminal one, or your own UI bridged to the same shape.</td></tr>
+        </table>
+        <div class="ret"><b>Returns</b> <span class="ty">Promise&lt;Credential&gt;</span> — the stored API-key or OAuth credential.</div>
+      </div>
+      <div class="api">
+        <h3>createTerminalAuthInteraction()</h3>
+        <code class="sig"><span class="f">createTerminalAuthInteraction</span>(): <span class="t">AuthInteraction</span></code>
+        <p class="desc">An <code>AuthInteraction</code> backed by terminal prompts — included for parity with the TUI's <code>/login</code>.</p>
+        <div class="ret"><b>Returns</b> <span class="ty">AuthInteraction</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 Settings -->
+  <section class="section" id="settings">
+    <div class="container">
+      <div class="section-head">
+        <h2>9 · Settings &amp; context</h2>
+        <p>Roam-layer settings and the compact-context controls around them.</p>
+      </div>
+      <div class="api">
+        <h3>Functions</h3>
+        <table class="fns">
+          <tr><th>Call</th><th>Inputs</th><th>Outputs</th></tr>
+          <tr><td class="fn"><b>readRoamSettings</b>()</td><td>none</td><td class="out">Record&lt;string, unknown&gt; — the "roam" section of agent settings</td></tr>
+          <tr><td class="fn"><b>updateRoamSettings</b>(patch)</td><td><span class="ty">Readonly&lt;Record&lt;string, unknown&gt;&gt;</span>, deep-merged</td><td class="out">void — throws when the settings file can't be written</td></tr>
+          <tr><td class="fn"><b>getAutoCompactThresholdPercent</b>() · <b>setAutoCompactThresholdPercent</b>(pct)</td><td>optional <span class="ty">number</span> 1–100 (default 90)</td><td class="out">number / void</td></tr>
+          <tr><td class="fn"><b>formatAutoCompactThresholdPercent</b>(pct) · <b>parseAutoCompactThresholdPercent</b>(text)</td><td><span class="ty">number</span> / <span class="ty">string</span></td><td class="out"><code>"90%"</code> / number | undefined</td></tr>
+          <tr><td class="fn"><b>getAutoCompactContextFloor</b>() · <b>setAutoCompactContextFloor</b>(tokens)</td><td>optional <span class="ty">number</span> ≥ 2000 (default 2000)</td><td class="out">number / void</td></tr>
+          <tr><td class="fn"><b>formatContextFloorTokens</b>(tokens) · <b>parseContextFloorTokens</b>(text)</td><td><span class="ty">number</span> / <span class="ty">string</span> (accepts <code>2k</code>)</td><td class="out">string / number | undefined</td></tr>
+          <tr><td class="fn"><b>getMaxContextWindowCap</b>() · <b>setMaxContextWindowCap</b>(tokens)</td><td>optional <span class="ty">number</span> ≥ 2000; <span class="b">undefined</span> = no cap</td><td class="out">number | undefined / void</td></tr>
+          <tr><td class="fn"><b>stripLeadingSkillBlocks</b>(text)</td><td><span class="ty">string</span> user prompt</td><td class="out">string — skill blocks removed from the prefix and middle, body kept</td></tr>
+        </table>
+        <div class="ret"><b>Constants</b> <span class="ty">DEFAULT_AUTO_COMPACT_THRESHOLD_PERCENT = 90 · DEFAULT_CONTEXT_FLOOR_TOKENS = MIN_CONTEXT_FLOOR_TOKENS = 2000 · MIN_CONTEXT_WINDOW_CAP_TOKENS = 2000</span></div>
+        <div class="ret"><b>Type</b> <span class="ty">PlusSettings</span> — <code>recap · permissionMode · autoCompact · autoCompactThresholdPercent · autoCompactContextFloor · maxContextWindowCap · treeShots · thinkingBudgets · skillsLimits · retry · httpProxy · fallbackModelTimeoutMs · toolExecution</code>, all optional.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 Tasks -->
+  <section class="section alt" id="tasks">
+    <div class="container">
+      <div class="section-head">
+        <h2>10 · Tasks</h2>
+        <p>Observe background bash tasks — the same store the TUI status area reads.</p>
+      </div>
+      <div class="api">
+        <h3>subscribeToTasks(listener, listId?)</h3>
+        <code class="sig"><span class="f">subscribeToTasks</span>(listener: <span class="t">TaskListListener</span>, listId?: <span class="t">string</span>): () =&gt; <span class="t">void</span></code>
+        <p class="desc">Registers a listener on a task list. The listener fires once immediately with the current snapshot (synchronously — nothing can slip through), then on every change: task added, output appended, status changed, or finalized.</p>
+        <div class="io-label">Inputs</div>
+        <table class="io">
+          <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">listener</td><td class="ty">(tasks: TaskAgentLink[]) =&gt; void</td><td>Receives the full snapshot; each <code>TaskAgentLink</code> is <code>{ task, agent?, status? }</code> — a store task joined with the session that spawned it.</td></tr>
+          <tr><td class="p">listId</td><td class="ty">string?</td><td>The list to watch; defaults to <code>DEFAULT_LIST_ID</code> (0).</td></tr>
+        </table>
+        <div class="ret"><b>Returns</b> <span class="ty">() =&gt; void</span> — unsubscribe. Snapshot entries are copies; live entries additionally carry <code>outputStart</code> / <code>stdoutPos</code> / <code>stderrPos</code>.</div>
+        <div class="ret"><b>Type</b> <span class="ty">Task</span> — <code>id · command · output · createdAt · startMs? · endMs? · exitCode? · truncated? · outputPath? · errorText? · detached?</code> and <code>status</code>: <span class="ty">"pending" | "running" | "done" | "failed" | "aborted"</span>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Diagrams -->
+  <section class="section" id="diagrams">
+    <div class="container">
+      <div class="section-head">
+        <h2>11 · Diagrams</h2>
+        <p>The diagram engine behind <code>/draw</code> — author a spec, get HTML or SVG out.</p>
+      </div>
+      <div class="api">
+        <h3>Types</h3>
+        <code class="sig"><span class="k">interface</span> <span class="t">DiagramSpec</span> { title?: <span class="t">string</span>; layout?: <span class="s">"flow" | "dependency" | "sequence"</span>; nodes: <span class="t">DiagramNode[]</span>; edges?: <span class="t">DiagramEdge[]</span> }</code>
+        <table class="io">
+          <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+          <tr><td class="p">DiagramNode</td><td class="ty">{ id, label, shape?, group?, detail? }</td><td><code>shape</code>: box · rounded · pill · diamond · hexagon · cylinder · subgraph. <code>detail</code>: bullet list rendered as an in-node accordion.</td></tr>
+          <tr><td class="p">DiagramEdge</td><td class="ty">{ from, to, label?, style? }</td><td>Directed edge; <code>style</code>: solid · dashed · dotted · thick.</td></tr>
+          <tr><td class="p">Limits</td><td class="ty">MAX_NODES = 20 · MAX_EDGES = 40 · MAX_TITLE = 80 · MAX_LABEL = 40</td><td>Enforced by both the renderer and the validator.</td></tr>
+        </table>
+      </div>
+      <div class="api">
+        <h3>Functions</h3>
+        <table class="fns">
+          <tr><th>Call</th><th>Inputs</th><th>Outputs</th></tr>
+          <tr><td class="fn"><b>renderDiagramHtml</b>(spec, options?)</td><td><span class="ty">DiagramSpec</span>, <span class="ty">RenderDiagramHtmlOptions</span> — <code>title · subtitle · footer · badge · width</code> (default 680) <code>· accentFrom · accentTo · theme</code> (<code>"light" | "dark"</code>)</td><td class="out">string — a complete self-contained HTML document (inline SVG + CSS, no scripts, no network)</td></tr>
+          <tr><td class="fn"><b>renderDiagramSvg</b>(spec, options?)</td><td><span class="ty">DiagramSpec</span> + theme overrides (<code>fontFamily?</code>…)</td><td class="out">string — a raw inline <code>&lt;svg&gt;</code> fragment</td></tr>
+          <tr><td class="fn"><b>layoutDiagram</b>(spec)</td><td><span class="ty">DiagramSpec</span></td><td class="out">DiagramLayout — resolved size, placed nodes (<code>{ id, x, y, w, h, group?, detailCount? }</code>), and edges with polyline points; deterministic, shared by both renderers</td></tr>
+        </table>
+        <div class="ret"><b>Throws</b> <span class="ty">DiagramError</span> (an <code>Error</code> subclass) on invalid input: unknown layout, too many nodes/edges, empty id/label, or duplicate node id.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 Session overlay -->
+  <section class="section alt" id="overlay">
+    <div class="container">
+      <div class="section-head">
+        <h2>12 · Session overlay</h2>
+        <p>What Roam adds on top of the upstream classes — module augmentations that are live as soon as you import the package.</p>
+      </div>
+      <div class="api">
+        <h3>Functions</h3>
+        <table class="fns">
+          <tr><th>Call</th><th>Inputs</th><th>Outputs</th></tr>
+          <tr><td class="fn"><b>setDefaultSessionInteractive</b>(interactive)</td><td><span class="ty">boolean</span></td><td class="out">void — new sessions default to an interactive (no shutdown timeout) vs detached lifecycle</td></tr>
+          <tr><td class="fn"><b>createPlusSdkExtensionFactories</b>(agentDir?)</td><td><span class="ty">string?</span></td><td class="out">InlineExtension[] — every Roam extension except the profile-aware hub pair, for runtimes with late per-session binding</td></tr>
+          <tr><td class="fn"><b>plusSdkExtensionFactories</b></td><td>—</td><td class="out">InlineExtension[] — convenience constant for profile-less hosts (default agent dir)</td></tr>
+          <tr><td class="fn"><b>getDefaultSessionDir</b>(cwd, agentDir?)</td><td><span class="ty">string</span>, <span class="ty">string?</span></td><td class="out">string — Roam's sessions dir, honouring <code>PI_CODING_AGENT_DIR</code> (upstream keeps its own)</td></tr>
+          <tr><td class="fn"><b>SessionManager.search</b>(query, sessionDir?, onProgress?, signal?)</td><td><span class="ty">string</span> + optional dir, progress callback, abort signal</td><td class="out">Promise&lt;SessionInfo[]&gt; — async full-history search</td></tr>
+          <tr><td class="fn"><b>SettingsManager.setExternalEditorCommand</b>(command)</td><td><span class="ty">string | undefined</span></td><td class="out">void — empty/undefined clears the setting (falls back to VISUAL, then EDITOR)</td></tr>
+        </table>
+        <div class="ret"><b>Augmented members</b> <span class="ty">SessionManager.deleteSession(filePath) → boolean</span> · <span class="ty">AgentSession.getSlashCommands() → SlashCommandInfo[]</span> (name, description, source, argumentHint) · <span class="ty">SettingsManager.getExternalEditorSetting() → string | undefined</span> · <span class="ty">NewSessionOptions.interactive</span> · <span class="ty">SessionInfo.interactive</span> / <span class="ty">SessionHeader.interactive</span> (<span class="b">undefined</span> = legacy sessions, treated as interactive).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 Upstream -->
+  <section class="section" id="upstream">
+    <div class="container">
+      <div class="section-head">
+        <h2>13 · Upstream surface</h2>
+        <p>Everything pi exposes, you get.</p>
+      </div>
+      <p><code>@roam-agent/roam-sdk</code> re-exports the complete public API of <code>@earendil-works/pi-coding-agent</code> — <code>AgentSession</code>, <code>SessionManager</code>, <code>SettingsManager</code>, <code>ModelRegistry</code>, <code>AuthStorage</code>, extensions, skills, themes, and the rest — so you depend on one package, never two. Deep imports are closed by the exports map; import from the <code>api</code> entry (the root <code>main</code> is a stub that throws with guidance).</p>
+      <div class="note">Want a guided tour instead of a reference? See the <a href="sdk.html">Roam SDK overview</a>, or the <a href="guide.html">Get Started guide</a> for the CLI flow.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span class="brand-line"><span class="logo">R</span> Roam — built on the pi coding agent.</span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
