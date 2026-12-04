@@ -21,8 +21,8 @@
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-/* Light palette — data-theme is set by assets/theme-init.js
-   (stored choice, else prefers-color-scheme). */
+/* Light palette — data-theme is set by assets/theme-init.js,
+   always auto-detected from prefers-color-scheme. */
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #f5f8fd;
@@ -114,25 +114,6 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
   font-size: 0.9rem;
 }
 .nav-cta:hover { border-color: var(--accent); color: var(--accent) !important; }
-
-/* theme toggle */
-.theme-toggle {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  color: var(--muted);
-  cursor: pointer;
-  padding: 0;
-  flex: none;
-}
-.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.theme-toggle .icon-moon { display: none; }
-:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
-:root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 96px 0 72px; text-align: center; }

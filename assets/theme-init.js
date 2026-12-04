@@ -1,9 +1,16 @@
-/* Set data-theme before first paint: stored choice, else system preference. */
+/* Theme is always auto-detected from the OS: set data-theme before first
+   paint and keep it in sync when the system preference changes. */
 (function () {
-  var t = null;
-  try { t = localStorage.getItem("roam-theme"); } catch (e) {}
-  if (t !== "light" && t !== "dark") {
-    t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  var mq = window.matchMedia("(prefers-color-scheme: light)");
+
+  /* Ignore (and clean up) any theme stored by the old manual toggle. */
+  try { localStorage.removeItem("roam-theme"); } catch (e) {}
+
+  function apply() {
+    document.documentElement.dataset.theme = mq.matches ? "light" : "dark";
   }
-  document.documentElement.dataset.theme = t;
+
+  apply();
+  if (mq.addEventListener) mq.addEventListener("change", apply);
+  else if (mq.addListener) mq.addListener(apply);
 })();
