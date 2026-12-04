@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get started with Roam — install the CLI, desktop app, and set up a profile</title>
-<meta name="description" content="A 5-minute guide to Roam: install the roam CLI, install the Roam desktop app, then create and select a profile with OAuth or an API key.">
+<title>Get started with Roam — install the CLI and set up a profile</title>
+<meta name="description" content="A 5-minute guide to Roam: install the roam CLI, create and select a profile with OAuth or an API key, and run your first session. Installing the desktop app? See the desktop quick start.">
 <script src="assets/theme-init.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -31,13 +31,13 @@
     <div class="container">
       <span class="kicker">Guide · about 5 minutes</span>
       <h1>Install Roam, <span class="accent">pick a profile</span>, start coding</h1>
-      <p class="lede">Three steps: install the <code>roam</code> CLI, install the desktop app, then create a profile so the agent has a model to talk to. The CLI and the desktop app share one profile store, so you only sign in once.</p>
+      <p class="lede">Three steps: install the <code>roam</code> CLI, create a profile so the agent has a model to talk to, then run your first session. The CLI and the <a href="desktop.html">desktop app</a> share one profile store, so you only sign in once.</p>
       <div class="toc">
         <a href="#step-0"><span class="n">0</span>Prerequisites</a>
         <a href="#step-1"><span class="n">1</span>Install the CLI</a>
-        <a href="#step-2"><span class="n">2</span>Install the desktop app</a>
-        <a href="#step-3"><span class="n">3</span>Set up a profile</a>
-        <a href="#step-4"><span class="n">4</span>First session</a>
+        <a href="#step-2"><span class="n">2</span>Set up a profile</a>
+        <a href="#step-3"><span class="n">3</span>First session</a>
+        <a href="desktop.html#get-started"><span class="n">▸</span>Desktop quick start</a>
       </div>
     </div>
   </section>
@@ -54,7 +54,7 @@
           <ul class="feature-list">
             <li><strong>Node.js 22.19 or newer</strong> — the CLI is an npm package. Check with <code>node -v</code>.</li>
             <li><strong>A model provider account</strong> — an Anthropic/OpenAI-style OAuth sign-in or an API key for any supported provider.</li>
-            <li><strong>The desktop app needs nothing extra</strong> — it bundles its own runtime, so npm is only required for the CLI.</li>
+            <li><strong>Prefer the GUI?</strong> The <a href="desktop.html#get-started">desktop app</a> bundles its own runtime — no Node.js or npm needed. See its quick start.</li>
           </ul>
         </div>
       </div>
@@ -78,7 +78,7 @@ roam --version
 roam update --all
 roam update --models</pre>
           </div>
-          <p>Then change into a project and start the interactive agent. If it prints <em>“No model selected”</em>, that’s expected — you add credentials in <a href="#step-3">step 3</a>.</p>
+          <p>Then change into a project and start the interactive agent. If it prints <em>“No model selected”</em>, that’s expected — you add credentials in <a href="#step-2">step 2</a>.</p>
           <div class="code">
             <div class="code-bar"><span>terminal</span><button class="copy-btn" data-copy>Copy</button></div>
             <pre>cd your-project
@@ -88,43 +88,13 @@ roam</pre>
         </div>
       </div>
 
-      <!-- 2. Desktop -->
+      <!-- 2. Profile -->
       <div class="step" id="step-2">
         <div class="step-num">2</div>
         <div>
-          <h2>Install Roam Desktop</h2>
-          <p class="step-meta"><span class="clock">2 min</span> · macOS <code>.dmg</code> · Windows <code>.msi</code></p>
-          <p>The desktop app is the same agent with a native GUI: multi-tab sessions, a profile manager, dialog-based <code>ask_user</code> prompts, and session history. It is built on the <a href="sdk.html">Roam SDK</a> and reads the same profiles the CLI writes.</p>
-          <div class="hero-actions" style="justify-content:flex-start;">
-            <a class="btn btn-primary" href="https://github.com/roam-agent/roam-desktop/releases/latest">Download the latest release</a>
-            <a class="btn btn-ghost" href="desktop.html">See what’s inside →</a>
-          </div>
-          <div class="grid grid-2" style="margin-top:26px;">
-            <div class="card">
-              <span class="icon"><svg viewBox="0 0 24 24" width="17" height="17" role="img" aria-hidden="true"><path fill="currentColor" d="M17.05 12.54c-.02-2.02 1.65-2.99 1.72-3.04-.94-1.37-2.4-1.56-2.92-1.58-1.24-.13-2.43.73-3.06.73-.63 0-1.6-.71-2.63-.69-1.35.02-2.6.78-3.29 1.99-1.41 2.44-.36 6.05 1.01 8.03.67.97 1.47 2.06 2.52 2.02 1.01-.04 1.39-.65 2.62-.65 1.22 0 1.57.65 2.64.63 1.08-.02 1.76-.99 2.43-1.96.76-1.12 1.07-2.2 1.09-2.26-.02-.01-2.09-.8-2.11-3.17zM15.09 6.9c.55-.67.93-1.6.83-2.53-.8.03-1.77.53-2.34 1.2-.51.59-.96 1.54-.84 2.44.89.07 1.8-.45 2.35-1.11z"/></svg></span>
-              <h3>macOS</h3>
-              <p>Open <code>Roam-&lt;version&gt;.dmg</code>, drag <strong>Roam</strong> into <strong>Applications</strong>, then launch it like any other app.</p>
-            </div>
-            <div class="card">
-              <span class="icon"><svg viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true"><path fill="currentColor" d="M3 5.6 10.4 4.6v6.9H3zM11.6 4.4 21 3v8.5h-9.4zM3 12.7h7.4v6.9L3 18.6zM11.6 12.7H21V21l-9.4-1.4z"/></svg></span>
-              <h3>Windows</h3>
-              <p>Run <code>Roam-&lt;version&gt;-win-x64.msi</code> and follow the installer; Roam appears in the Start menu.</p>
-            </div>
-          </div>
-          <div class="note">Already have the CLI? You can skip ahead — the desktop app’s <strong>Settings ▸ Profiles</strong> pane manages the very same profiles, and updates arrive via the release feed.</div>
-        </div>
-      </div>
-
-      <!-- 3. Profile -->
-      <div class="step" id="step-3">
-        <div class="step-num">3</div>
-        <div>
           <h2>Set up a profile</h2>
-          <p class="step-meta"><span class="clock">1 min</span> · via the CLI <em>or</em> the desktop app</p>
-          <p>A <strong>profile</strong> bundles a provider, one to three models, a thinking level, and credentials into a switchable unit — each with its own agent directory, so settings, auth, and session history stay isolated. Pick either route; both write to the same profile store.</p>
-
-          <h3>Option A — with the CLI</h3>
-          <p><code>--sign-in</code> opens the provider’s browser sign-in (OAuth). To use an API key instead, add <code>-t &lt;key&gt;</code>, or store one later with <code>roam profile update</code>.</p>
+          <p class="step-meta"><span class="clock">1 min</span> · via the CLI</p>
+          <p>A <strong>profile</strong> bundles a provider, one to three models, a thinking level, and credentials into a switchable unit — each with its own agent directory, so settings, auth, and session history stay isolated. <code>--sign-in</code> opens the provider’s browser sign-in (OAuth). To use an API key instead, add <code>-t &lt;key&gt;</code>, or store one later with <code>roam profile update</code>.</p>
           <div class="code">
             <div class="code-bar"><span>terminal</span><button class="copy-btn" data-copy>Copy</button></div>
             <pre><span class="c"># create a profile and sign in with OAuth</span>
@@ -146,29 +116,13 @@ roam --as quick "Summarize this diff"
 <span class="c"># back to plain pi config</span>
 roam unuse</pre>
           </div>
-
-          <h3>Option B — in the desktop app</h3>
-          <ol class="feature-list ordered">
-            <li><strong>Open Settings ▸ Profiles</strong> — the pane lists every profile, with a <em>Default</em> badge on the active one.</li>
-            <li><strong>Click Add</strong> and give the profile a name (e.g. <code>work</code>).</li>
-            <li><strong>Choose a Provider</strong> and type the <strong>Model</strong> you want. Leave the provider empty to inherit the default.</li>
-            <li><strong>Add credentials</strong> — either paste an <strong>API key</strong> (plus an optional base-URL override), or click <strong>Sign in with provider</strong> to complete OAuth in your browser.</li>
-            <li><strong>Click Create</strong>, select the new card, then <strong>Set Default</strong>. Model chips on the card switch the profile’s default model with one click.</li>
-          </ol>
-
-          <p style="margin-top:24px;">Sanity-check that the credentials resolved:</p>
-          <div class="code">
-            <div class="code-bar"><span>terminal</span><button class="copy-btn" data-copy>Copy</button></div>
-            <pre>roam auth check --provider anthropic   <span class="c"># ready | not_ready | invalid</span>
-roam --list-models                     <span class="c"># models this profile can use</span></pre>
-          </div>
-          <div class="note">Profiles live in <code>~/.pi/profiles.json</code> with a per-profile agent directory, so the CLI and the desktop app always show the same set.</div>
+          <div class="note">Profiles live in <code>~/.pi/profiles.json</code> with a per-profile agent directory, so the CLI and the desktop app always show the same set. Setting up in the app instead? The <a href="desktop.html#get-started">desktop quick start</a> walks through <strong>Settings ▸ Profiles</strong>.</div>
         </div>
       </div>
 
-      <!-- 4. First session -->
-      <div class="step" id="step-4">
-        <div class="step-num">4</div>
+      <!-- 3. First session -->
+      <div class="step" id="step-3">
+        <div class="step-num">3</div>
         <div>
           <h2>Run your first session</h2>
           <p class="step-meta"><span class="clock">2 min</span> · optional, but it takes a minute</p>
@@ -186,7 +140,7 @@ roam --continue            <span class="c"># resume the latest session</span></p
             </div>
             <div class="card">
               <h3>Desktop</h3>
-              <p>Launch Roam, open a new tab, point it at a folder, and pick the profile you just created from the profile selector.</p>
+              <p>Launch Roam, open a new tab, point it at a folder, and pick the profile you just created from the profile selector. See the <a href="desktop.html#get-started">desktop quick start</a> for the full walkthrough.</p>
             </div>
           </div>
           <ul class="feature-list" style="margin-top:26px;">
